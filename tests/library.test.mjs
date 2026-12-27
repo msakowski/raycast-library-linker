@@ -255,3 +255,45 @@ test("actual chapter and bookmark SELECT statements run against synthetic schema
   ]);
   assert.equal((await queryBookmarks(bookmarks))[0].blockIdentifier, 14);
 });
+
+const { resolveMeeting } = load("meetings");
+
+test("meetings follow local weekdays and the dated study link across New Year", async () => {
+  const library = { publicationsPath: root, publications: [] };
+  for (const folderName of ["mwb_X_202611", "w_X_202610"]) {
+    const folder = join(root, folderName);
+    mkdirSync(folder);
+    library.publications.push({ folderName });
+    execFileSync("/usr/bin/sqlite3", [
+      join(folder, folderName + ".db"),
+      `CREATE TABLE DatedText(DocumentId, FirstDateOffset, LastDateOffset, BeginParagraphOrdinal, EndParagraphOrdinal);
+       INSERT INTO DatedText VALUES (1,20261228,20270103,8,9),(2,20270104,20270110,10,11);
+       CREATE TABLE Document(DocumentId, MepsDocumentId, Title, Class);
+       INSERT INTO Document VALUES (1,101,'First',106),(2,102,'Second',106),(3,103,'Study',40),(4,104,'Other',40);
+       CREATE TABLE DocumentInternalLink(DocumentId, InternalLinkId, BeginParagraphOrdinal);
+       INSERT INTO DocumentInternalLink VALUES (1,2,7),(2,2,9),(1,1,9);
+       CREATE TABLE InternalLink(InternalLinkId, MepsDocumentId);
+       INSERT INTO InternalLink VALUES (1,103),(2,104);`,
+    ]);
+  }
+  for (const [day, id] of [
+    [1, 101],
+    [2, 103],
+    [3, 103],
+    [4, 102],
+  ]) {
+    const result = await resolveMeeting(library, new Date(2027, 0, day, 0, 1));
+    assert.equal(result.title, id === 103 ? "Wachtturm-Studium" : "Leben und Dienst");
+    assert.equal(result.url, `jwlibrary:///finder?wtlocale=X&docid=${id}`);
+  }
+});
+
+test("meetings fall back to the native Meetings tab for missing data and respect cancellation", async () => {
+  const today = new Date(2026, 11, 26);
+  for (const library of [null, { publicationsPath: root, publications: [{ folderName: "w_X_202610" }] }]) {
+    const result = await resolveMeeting(library, today);
+    assert.equal(result.title, "Meetings");
+    assert.equal(result.url, undefined);
+  }
+  await assert.rejects(resolveMeeting(null, today, AbortSignal.abort()), isCancellation);
+});

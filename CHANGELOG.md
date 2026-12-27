@@ -1,6 +1,11 @@
 # JW Library Linker Changelog
 
-## [Initial Version] - {PR_MERGE_DATE}
+## [Open This Week’s Meeting Material] - {PR_MERGE_DATE}
+
+- Use `m`, `meeting`, or `meetings` to open the German meeting workbook on weekdays and the Watchtower study article on weekends.
+- Open the native Meetings tab from the action menu or when the local article is unavailable. This action may require macOS Accessibility and Automation permissions.
+
+## [Initial Version] - 2026-11-15
 
 - Open German Bible references and the Meetings tab in JW Library.
 - Discover installed publications and open books, issues, and individual chapters.
