@@ -13,7 +13,7 @@ Run the checks before submitting changes:
 ```bash
 npm run check
 npm run lint
-npm audit --audit-level=moderate
+npm run audit:release
 ```
 
 The build writes a distributable extension to `dist/`; development mode installs
@@ -41,6 +41,11 @@ Keep packaged artwork under `assets/`; icon paths in the manifest and command
 are relative to that directory.
 
 ## Store Submission
+
+Before every release, fix all npm audit findings, including development
+dependencies. CI, Store preparation, and the exported publish command use
+`npm run audit:release` and stop if any finding remains or the audit fails.
+Repeat the audit before pushing updates to an existing Store PR.
 
 `npm run prepare:store` writes the Store source to `dist/store/` using an explicit
 file list. It keeps `AGENTS.md`, this contributor guide, the standalone repository

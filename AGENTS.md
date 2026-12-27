@@ -21,6 +21,7 @@ Run commands from the repository root:
 - `npm run build`: build the extension into `dist/`.
 - `npm run typecheck`: check TypeScript without emitting files.
 - `npm run lint`: invoke Raycast linting.
+- Before every release or Store PR update, run `npm run audit:release` and resolve all findings before submitting. Use `npm run prepare:store` to generate the audited Store export.
 
 Development requires Raycast; publication and bookmark checks also require a local JW Library installation and the `sqlite3` executable.
 

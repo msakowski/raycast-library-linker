@@ -28,7 +28,7 @@ const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 delete manifest.scripts.test;
 manifest.scripts.check = "npm run build && npm run typecheck && npm run lint:code && npm run format:check";
 manifest.scripts["lint:code"] = "eslint src --max-warnings=0";
-manifest.scripts.publish = "npx @raycast/api@latest publish";
+manifest.scripts.publish = "npm run audit:release && npx @raycast/api@latest publish";
 delete manifest.scripts["prepare:store"];
 await writeFile(join(destination, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
 console.log(`Prepared Store source at ${destination}`);
