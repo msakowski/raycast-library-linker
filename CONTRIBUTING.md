@@ -44,8 +44,9 @@ are relative to that directory.
 
 `npm run prepare:store` writes the Store source to `dist/store/` using an explicit
 file list. It keeps `AGENTS.md`, this contributor guide, the standalone repository
-license, and developer tools in this source repository. Lightweight tests and the
-runtime provenance notice remain in the Store source. The README stays user-facing.
+license, developer tools, and tests in this source repository. The exported manifest
+omits the `test` script and test references in `check` and `lint:code`. The runtime
+provenance notice remains in the Store source. The README stays user-facing.
 
 `npm run publish` prepares that export before invoking Raycast's publishing CLI
 from it. Never invoke the publishing CLI directly from this repository root:
