@@ -47,7 +47,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-reporter=spec tests/*.test.mjs",
     "publish": "npm run prepare:store && cd dist/store && npx @raycast/api@latest publish",
-    "audit:release": "npm audit --include=dev --audit-level=low",
+    "audit:release": "node -e \"if (process.env.npm_config_offline === 'true') throw new Error('Release audit requires online mode')\" && npm audit --include=dev --audit-level=low",
     "prepare:store": "npm run audit:release && node tools/export-store.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
